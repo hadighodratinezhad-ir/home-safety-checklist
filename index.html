@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101713">
+<meta name="description" content="چک‌لیست ایمنی پیش از خروج از خانه">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>چک‌لیست خروج از خانه</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1411;--panel:#151f1a;--line:#293a30;--text:#f2f7f3;--muted:#a3b3a8;--green:#75d69a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1d3527 0%,var(--bg) 55%);color:var(--text);min-height:100vh;padding:calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));font-family:Tahoma,"Segoe UI",sans-serif}
+main{width:min(100%,520px);margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;margin:10px 0 24px}
+.logo{width:46px;height:46px;border:1px solid #355341;border-radius:16px;display:grid;place-items:center;background:#17271e;font-size:23px}
+.eyebrow{font-size:12px;color:var(--green)}
+h1{font-size:25px;margin:7px 0 5px;line-height:1.5}
+.subtitle{font-size:13px;color:var(--muted);line-height:1.9;margin:0}
+.card{background:linear-gradient(145deg,#17221c,#121b16);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:18px;box-shadow:0 18px 55px #0003}
+.progress-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:12px}
+.count{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.track{height:8px;background:#29372f;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#4ebd7c,#91e8ae);border-radius:20px;transition:width .25s ease}
+.percent{font-size:12px;color:var(--green);margin-top:9px;text-align:left;direction:ltr}
+.group{margin-top:23px}
+.group-title{font-size:13px;color:var(--muted);margin:0 0 10px;font-weight:600}
+.item{width:100%;display:flex;align-items:center;gap:13px;padding:15px 13px;border:1px solid #29382f;border-radius:16px;background:#17221c;margin-top:9px;color:var(--text);text-align:right;font:inherit;cursor:pointer;min-height:58px;transition:background .16s,border-color .16s,transform .12s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.item:active{transform:scale(.99)}
+.item.checked{border-color:#376b4a;background:#172b20}
+.boxcheck{width:24px;height:24px;flex:0 0 24px;border:1.5px solid #617469;border-radius:8px;display:grid;place-items:center;color:#102017;font-weight:bold;font-size:16px}
+.item.checked .boxcheck{background:var(--green);border-color:var(--green)}
+.item-text{font-size:14px;line-height:1.8}
+.item.checked .item-text{color:#b4cbb9}
+.item:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.success{display:none;text-align:center;padding:23px 15px 18px;margin-top:18px;background:linear-gradient(145deg,#173b28,#14251b);border:1px solid #39734d;border-radius:20px;animation:pop .35s ease}
+.success.show{display:block}
+.checkmark{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:#75d69a;color:#102017;font-size:27px}
+.success h2{font-size:18px;margin:0 0 7px}
+.success p{font-size:14px;color:#c1e8ce;margin:0}
+.reset{width:100%;background:#202d25;border:1px solid #35473b;color:#dbe7de;font-size:13px;border-radius:14px;padding:14px 16px;cursor:pointer;margin-top:18px}
+.install{display:none;width:100%;background:#75d69a;color:#102017;font-weight:bold;border-radius:14px;padding:14px 16px;cursor:pointer;margin-top:12px}
+.hint{font-size:11px;color:#819287;text-align:center;line-height:1.9;margin:17px 4px 0}
+footer{text-align:center;color:#617168;font-size:11px;margin-top:24px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+ <div><div class="eyebrow">چک‌لیست ایمنی</div><h1>قبل از خروج از خانه</h1><p class="subtitle">هر مورد را فقط پس از بررسی واقعی علامت بزن.</p></div>
+ <div class="logo" aria-hidden="true">⌂</div>
+</header>
+<section class="card" aria-label="چک‌لیست خروج از خانه">
+ <div class="progress-head"><span>پیشرفت بررسی</span><span class="count" id="count">۰ از ۷ مورد</span></div>
+ <div class="track"><div class="bar" id="bar"></div></div><div class="percent" id="percent">۰٪</div>
+ <section class="group"><h2 class="group-title">وسایل برقی</h2>
+  <button class="item" type="button" data-id="iron" aria-pressed="false"><span class="boxcheck" aria-hidden="true"></span><span class="item-text">اتو / برس برقی از برق کشیده شد</span></button>
+  <button class="item" type="button" data-id="kettle" aria-pressed="false"><span class="boxcheck" aria-hidden="true"></span><span class="item-text">چای‌ساز از برق کشیده شد</span></button>
+  <button class="item" type="button" data-id="water-purifier" aria-pressed="false"><span class="boxcheck" aria-hidden="true"></span><span class="item-text">دستگاه تصفیه آب از برق کشیده شد</span></button>
+  <button class="item" type="button" data-id="appliances" aria-pressed="false"><span class="boxcheck" aria-hidden="true"></span><span class="item-text">سایر وسایل برقی (تلویزیون، تصفیه هوا و ...) بررسی شد</span></button>
+ </section>
+ <section class="group"><h2 class="group-title">ایمنی خانه</h2>
+  <button class="item" type="button" data-id="doors" aria-pressed="false"><span class="boxcheck" aria-hidden="true"></span><span class="item-text">درب‌ها و پنجره‌ها بسته شدند</span></button>
+  <button class="item" type="button" data-id="gas" aria-pressed="false"><span class="boxcheck" aria-hidden="true"></span><span class="item-text">شیر فلکه گاز بسته شد</span></button>
+  <button class="item" type="button" data-id="water" aria-pressed="false"><span class="boxcheck" aria-hidden="true"></span><span class="item-text">فلکه آب بسته شد</span></button>
+ </section>
+ <div class="success" id="success" role="status" aria-live="polite"><div class="checkmark">✓</div><h2>تمام موارد با موفقیت بررسی شد</h2><p>سفر خوش! 😊</p></div>
+ <button class="reset" id="reset" type="button">شروع بررسی مجدد</button>
+ <button class="install" id="install" type="button">نصب اپلیکیشن روی گوشی</button>
+</section>
+<p class="hint">وضعیت تیک‌ها روی همین دستگاه ذخیره می‌شود. هر مورد را فقط پس از مشاهده و بررسی واقعی تأیید کن.</p>
+<footer>چک‌لیست خروج از خانه · نسخه قابل نصب</footer>
+</main>
+<script>
+const items=[...document.querySelectorAll('.item')];
+const count=document.getElementById('count'),bar=document.getElementById('bar'),percent=document.getElementById('percent'),success=document.getElementById('success');
+const digits=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+let completed=new Set();
+try{completed=new Set(JSON.parse(localStorage.getItem('home-safety-checks-v3')||'[]'));}catch(e){}
+let hasCelebrated=false;
+let audioContext=null;
+function getAudio(){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;if(!audioContext)audioContext=new Ctx();if(audioContext.state==='suspended')audioContext.resume();return audioContext;}
+function clickSound(){
+ try{const ctx=getAudio();if(!ctx)return;const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(1150,t);osc.frequency.exponentialRampToValueAtTime(760,t+.045);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.055,t+.006);gain.gain.exponentialRampToValueAtTime(.0001,t+.065);osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.07);}catch(e){}
+}
+function finalChime(){
+ try{
+  const ctx=getAudio();if(!ctx)return;const start=ctx.currentTime;
+  // Three bright, bell-like notes with gentle overtones and a short resonant tail.
+  const notes=[{f:784,d:0},{f:988,d:.19},{f:1175,d:.39},{f:1568,d:.64}];
+  notes.forEach(({f,d})=>{
+   [1,2.01,3.98].forEach((ratio,index)=>{
+    const t=start+d,osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type='sine';osc.frequency.value=f*ratio;
+    const peak=[.115,.035,.012][index];
+    gain.gain.setValueAtTime(.0001,t);
+    gain.gain.exponentialRampToValueAtTime(peak,t+.012);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+([.65,.48,.34][index]));
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+([.68,.5,.36][index]));
+   });
+  });
+ }catch(e){}
+}
+function render(playSound=false){
+ items.forEach(el=>{const on=completed.has(el.dataset.id);el.classList.toggle('checked',on);el.setAttribute('aria-pressed',String(on));el.querySelector('.boxcheck').textContent=on?'✓':'';});
+ const n=completed.size,p=Math.round(n/7*100);
+ count.textContent=`${digits(n)} از ۷ مورد`;bar.style.width=p+'%';percent.textContent=digits(p)+'٪';
+ const all=n===7;success.classList.toggle('show',all);
+ if(all&&playSound&&!hasCelebrated){finalChime();hasCelebrated=true;}
+ if(!all)hasCelebrated=false;
+ try{localStorage.setItem('home-safety-checks-v3',JSON.stringify([...completed]));}catch(e){}
+}
+items.forEach(el=>el.addEventListener('click',()=>{clickSound();const id=el.dataset.id;completed.has(id)?completed.delete(id):completed.add(id);render(true);}));
+document.getElementById('reset').addEventListener('click',()=>{clickSound();completed.clear();render();});
+let installPrompt=null;
+const installButton=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installButton.style.display='block';});
+installButton.addEventListener('click',async()=>{if(!installPrompt){alert('برای نصب، سایت را در مرورگر باز کن و از منوی مرورگر گزینه Add to Home Screen یا Install App را انتخاب کن.');return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.style.display='none';});
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+render();
+</script>
+</body></html>
